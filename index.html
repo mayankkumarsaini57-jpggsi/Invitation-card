@@ -3,283 +3,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Invitation | मयंक संग आरती</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Digital Invitation - मयंक संग आरती</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Yantra:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #880e4f; /* Maroon */
+            --maroon: #880e4f;
             --gold: #d4af37;
-            --text-dark: #333;
+            --bg-light: #fff5f8;
+            --pink-accent: #ff4081;
         }
 
         body, html {
-            margin: 0;
-            padding: 0;
+            margin: 0; padding: 0;
             font-family: 'Poppins', sans-serif;
-            background: #fff5f8;
-            color: var(--text-dark);
-            scroll-behavior: smooth;
+            background: var(--bg-light);
             overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
-        /* Splash Screen */
+        /* --- Falling Flowers Animation --- */
+        .petals-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999;
+        }
+        .petal {
+            position: absolute; background: var(--pink-accent);
+            border-radius: 150% 0 150% 0; opacity: 0.7;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* --- Splash Screen --- */
         #splash {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            background: white;
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
+            position: fixed; width: 100%; height: 100%; background: white;
+            z-index: 10000; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
         }
-
+        .ganesh-splash { width: 120px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        
         .open-btn {
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.2rem;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            margin-top: 20px;
-            transition: 0.3s;
+            background: linear-gradient(45deg, var(--maroon), var(--pink-accent));
+            color: white; border: none; padding: 15px 40px; font-size: 1.2rem;
+            border-radius: 50px; cursor: pointer; margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3); font-weight: bold;
         }
 
-        /* Main Card Container */
-        .container {
-            max-width: 500px;
-            margin: 0 auto;
-            background: white;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            min-height: 100vh;
-            padding-bottom: 50px;
-            display: none; /* Initial hide */
+        /* --- Main Container --- */
+        .main-card {
+            max-width: 600px; margin: 0 auto; background: #fff;
+            box-shadow: 0 0 30px rgba(0,0,0,0.15); border: 8px double var(--gold);
+            display: none; padding-bottom: 50px; position: relative;
         }
 
         header {
-            background: url('https://www.transparenttextures.com/patterns/cream-paper.png'), linear-gradient(rgba(136, 14, 79, 0.8), rgba(136, 14, 79, 0.8));
-            color: var(--gold);
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 5px double var(--gold);
+            text-align: center; padding: 40px 20px;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://www.transparenttextures.com/patterns/floral-paper.png');
+            border-bottom: 2px solid var(--gold);
+        }
+        .shubh-vivah { font-family: 'Great Vibes', cursive; font-size: 4rem; color: var(--maroon); margin: 0; }
+        
+        .names { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--maroon); margin: 15px 0; }
+        .sang { font-size: 1.5rem; color: var(--gold); font-weight: bold; }
+
+        /* --- Section Styling --- */
+        .section { padding: 25px; border-bottom: 1px dashed var(--gold); text-align: center; }
+        .section-title { 
+            background: var(--maroon); color: var(--gold); display: inline-block;
+            padding: 5px 25px; border-radius: 20px; margin-bottom: 20px; font-weight: 600;
         }
 
-        .ganesh-icon { width: 80px; filter: drop-shadow(0 0 5px gold); }
+        /* --- Program Table --- */
+        .program-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .program-table td { padding: 10px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+        .date-header { background: #fff0f3; color: var(--maroon); font-weight: bold; padding: 10px !important; border-left: 5px solid var(--maroon); }
+        .time-col { color: var(--pink-accent); font-weight: bold; width: 35%; text-align: right; }
+        .event-col { text-align: left; padding-left: 15px !important; }
 
-        h1 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; margin: 10px 0; }
-        h2 { font-size: 1.5rem; letter-spacing: 2px; }
+        /* --- Family Grid --- */
+        .family-grid { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 15px; text-align: left; }
+        .family-box { flex: 1 1 45%; min-width: 250px; background: #fffbf0; padding: 15px; border-radius: 10px; border: 1px solid #eee; }
+        .family-box h4 { color: var(--maroon); border-bottom: 2px solid var(--gold); margin-top: 0; margin-bottom: 10px; }
+        .name-list { font-size: 0.9rem; line-height: 1.6; }
 
-        .section {
-            padding: 30px 20px;
-            text-align: center;
-            border-bottom: 1px solid #eee;
-            animation: fadeInUp 1s ease-out;
+        .note-box { background: #fff0f3; border: 1px solid var(--maroon); padding: 15px; border-radius: 8px; font-size: 0.9rem; margin: 20px; }
+
+        .map-link {
+            display: inline-block; background: #25d366; color: white; padding: 12px 30px;
+            border-radius: 30px; text-decoration: none; font-weight: bold; margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        /* --- Admin Panel --- */
+        #admin-panel { background: #fdf2f2; padding: 20px; margin: 20px; border-radius: 10px; border: 2px dashed var(--maroon); display: none; text-align: center;}
+        input { padding: 10px; width: 80%; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        .btn-share { background: #075e54; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
 
-        .names { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--primary-color); }
-        .date-box {
-            background: var(--primary-color);
-            color: white;
-            display: inline-block;
-            padding: 10px 20px;
-            border-radius: 5px;
-            margin: 15px 0;
-        }
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
-        .program-list {
-            text-align: left;
-            margin: 20px auto;
-            max-width: 300px;
-        }
-        .program-item {
-            margin-bottom: 15px;
-            border-left: 3px solid var(--gold);
-            padding-left: 10px;
-        }
-
-        .map-btn {
-            background: #25d366;
-            color: white;
-            text-decoration: none;
-            padding: 12px 25px;
-            border-radius: 25px;
-            display: inline-block;
-            margin-top: 10px;
-            font-weight: bold;
-        }
-
-        /* Admin/Owner Panel */
-        #admin-panel {
-            background: #fdf2f2;
-            padding: 20px;
-            border: 2px dashed var(--primary-color);
-            margin: 20px;
-            border-radius: 10px;
-            display: none;
-        }
-
-        input {
-            width: 80%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        .share-btn {
-            background: #075e54;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .guest-welcome {
-            font-size: 1.2rem;
-            color: var(--primary-color);
-            font-style: italic;
-            margin-bottom: 10px;
-        }
-
-        footer {
-            text-align: center;
-            font-size: 0.8rem;
-            color: #777;
-            padding: 20px;
-        }
     </style>
 </head>
 <body>
 
-    <!-- Audio Element -->
+    <!-- Falling Petals Container -->
+    <div class="petals-container" id="petals"></div>
+
+    <!-- Music -->
     <audio id="bgMusic" loop>
         <source src="Wedding.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Splash Screen -->
     <div id="splash">
-        <img src="https://cdn-icons-png.flaticon.com/512/2413/2413550.png" class="ganesh-icon" alt="Ganesh">
-        <h1 style="color: var(--primary-color);">शुभ विवाह</h1>
-        <p>मंगलमय निमंत्रण स्वीकार करें</p>
-        <button class="open-btn" onclick="startInvitation()">आमंत्रण खोलें</button>
+        <img src="https://cdn-icons-png.flaticon.com/512/2413/2413550.png" class="ganesh-splash" alt="Ganesh">
+        <h1 style="color: var(--maroon); font-family: 'Great Vibes'; font-size: 3.5rem;">मंगलमय निमंत्रण</h1>
+        <p>महोदय, हमारे परिवार में मांगलिक अवसर पर आपका स्वागत है</p>
+        <button class="open-btn" onclick="startInv()">आमंत्रण खोलें 🌸</button>
     </div>
 
-    <!-- Main Content -->
-    <div class="container" id="mainCard">
+    <!-- Main Invitation -->
+    <div class="main-card" id="mainCard">
         <header>
             <p>|| श्री गणेशाय नमः ||</p>
-            <h1>Mayank & Aarti</h1>
-            <p>Wednesday, 11 March 2026</p>
+            <p>ऊँ वक्र तुण्ड महाकाय, सूर्य कोटी समप्रभ: । <br> निर्विघ्नं कुरु मे देव, सर्व कार्येषु सर्वदा ।।</p>
+            <h2 class="shubh-vivah">वैवाहिक कार्यक्रम</h2>
         </header>
 
-        <!-- Admin Panel (Only for owner) -->
+        <!-- Admin Control -->
         <div id="admin-panel">
-            <h3>ओनर पैनल (शेयर करें)</h3>
-            <input type="text" id="guestNameInput" placeholder="मेहमान का नाम लिखें...">
-            <button class="share-btn" onclick="shareOnWhatsApp()">WhatsApp पर भेजें</button>
+            <h4>एडमिन कंट्रोल (शेयर करने के लिए)</h4>
+            <input type="text" id="gName" placeholder="मेहमान का नाम यहाँ लिखें...">
+            <button class="btn-share" onclick="sendInvite()">WhatsApp पर शेयर करें</button>
         </div>
 
-        <div class="section">
-            <div id="guestDisplay" class="guest-welcome"></div>
+        <div class="section reveal">
+            <h3 id="guestWelcome" style="color: var(--maroon);"></h3>
             <p>परमपिता परमेश्वर की असीम अनुकम्पा से,</p>
-            <p><b>श्रीमती सन्तो सैनी एवं श्री सुख लाल सैनी</b> अपने सुपुत्र</p>
+            <p><b>श्रीमती सन्तो सैनी एवं श्री सुख लाल सैनी</b> के सुपुत्र</p>
             <div class="names">चि. मयंक</div>
-            <p>संग</p>
+            <div class="sang">संग</div>
             <div class="names">आयु. आरती</div>
             <p>(सुपुत्री श्रीमती मंजू देवी एवं श्री रामनिवास जी सैनी)</p>
-            <p>के पावन परिणय उत्सव में आपको सादर आमंत्रित करते हैं।</p>
+            <p>के <b>मंगल परिणयोत्सव</b> पर आप सादर आमंत्रित हैं।</p>
         </div>
 
-        <div class="section">
-            <h2 style="color: var(--primary-color);">कार्यक्रम</h2>
-            
-            <div class="date-box">मुख्य तिथि: 11 मार्च 2026</div>
-            
-            <div class="program-list">
-                <div class="program-item">
-                    <b>05 मार्च (गुरुवार):</b> लगन टीका व प्रीतिभोज
+        <div class="section reveal">
+            <span class="section-title">कार्यक्रम विवरण</span>
+            <table class="program-table">
+                <tr><td colspan="2" class="date-header">05 मार्च 2026, गुरुवार</td></tr>
+                <tr><td class="time-col">प्रातः 09:15 बजे</td><td class="event-col">चाक</td></tr>
+                <tr><td class="time-col">सायं 04:15 बजे</td><td class="event-col">लगन टीका</td></tr>
+                <tr><td class="time-col">सायं 06:15 बजे</td><td class="event-col">भात</td></tr>
+                <tr><td class="time-col">सायं 07:15 से...</td><td class="event-col"><b>प्रीतिभोज</b></td></tr>
+
+                <tr><td colspan="2" class="date-header">09 मार्च 2026, सोमवार</td></tr>
+                <tr><td class="time-col">सायंकाल</td><td class="event-col">तेल</td></tr>
+
+                <tr><td colspan="2" class="date-header">10 मार्च 2026, मंगलवार</td></tr>
+                <tr><td class="time-col">प्रातः 08:15 बजे</td><td class="event-col">गणेश पूजन</td></tr>
+                <tr><td class="time-col">प्रातः 09:15 बजे</td><td class="event-col">हल्दी / मेहंदी रस्म</td></tr>
+                <tr><td class="time-col">प्रातः 11:15 बजे</td><td class="event-col">महिला संगीत</td></tr>
+
+                <tr><td colspan="2" class="date-header">11 मार्च 2026, बुधवार</td></tr>
+                <tr><td class="time-col">सायं 04:15 बजे</td><td class="event-col">घुड़चढ़ी (निकासी)</td></tr>
+                <tr><td class="time-col">रात्रि...</td><td class="event-col"><b>पाणिग्रहण संस्कार (फेरे)</b></td></tr>
+            </table>
+        </div>
+
+        <div class="note-box reveal">
+            <b>नोट:-</b> बारात दिनांक 11 मार्च 2026 को सायं 5:15 बजे जिन्द का बास, हरिपुरा रोड़, जागीर बांडीकुई से बस द्वारा प्रस्थान करेगी।
+        </div>
+
+        <div class="section reveal">
+            <span class="section-title">परिवारजन</span>
+            <div class="family-grid">
+                <div class="family-box">
+                    <h4>विशेष आग्रह</h4>
+                    <div class="name-list">
+                        गौरा-किशनलाल जी, फूलबाई-मुकेश जी, गुड्डी-रामोतार जी, पार्वती-दीपचन्द जी, छोटी-सीताराम जी, पिंकी-नरेश जी, पदमा-अजय जी, ममता-नेतराम जी...
+                    </div>
                 </div>
-                <div class="program-item">
-                    <b>10 मार्च (मंगलवार):</b> हल्दी, मेहंदी व महिला संगीत
+                <div class="family-box">
+                    <h4>ननिहाल पक्ष</h4>
+                    <div class="name-list">
+                        <b>(नानाजी-नानीजी):</b> प्रभुदयाल जी - दुर्गा देवी <br>
+                        <b>(मामाजी-मामीजी):</b> रमेशचन्द्र जी - मूली देवी, लालाराम जी - हेमलता देवी, मोहरसिंह जी - नगीना देवी...
+                    </div>
                 </div>
-                <div class="program-item">
-                    <b>11 मार्च (बुधवार):</b> घुड़चढ़ी (निकासी) - सायं 04:15 बजे
+                <div class="family-box">
+                    <h4>स्वागतकर्ता</h4>
+                    <div class="name-list">
+                        सुखलाल-सन्तो सैनी, रमेश-सावित्री, बृजमोहन-हेमा, पिन्टू-मीरा, कमलकान्त, गोपेश
+                    </div>
                 </div>
-                <div class="program-item">
-                    <b>11 मार्च (बुधवार):</b> पाणिग्रहण संस्कार - रात्रि शुभलग्नानुसार
+                <div class="family-box">
+                    <h4>बड़भाती पक्ष</h4>
+                    <div class="name-list">
+                        लल्लूराम जी - लक्ष्मी देवी, रामधन जी
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="section">
-            <h2 style="color: var(--primary-color);">स्थान</h2>
-            <p>जिन्द का बास, हरिपुरा रोड़, जागीर बांदीकुई (दौसा)</p>
-            <a href="https://maps.app.goo.gl/eEu5gnxbyvLBJddF9" target="_blank" class="map-btn">📍 Google Maps पर देखें</a>
+        <div class="section reveal">
+            <span class="section-title">विवाह स्थल</span>
+            <p><b>स्थान:</b> जिन्द का बास, हरिपुरा रोड़, जागीर बांडीकुई जिला-दौसा (राज.)</p>
+            <a href="https://maps.app.goo.gl/eEu5gnxbyvLBJddF9" target="_blank" class="map-link">📍 Google Maps लोकेशन</a>
+            <p style="margin-top: 20px; font-size: 0.8rem;">संपर्क: 8559968989, 9772971798</p>
         </div>
 
-        <div class="section">
-            <h2 style="color: var(--primary-color);">दर्शनाभिलाषी</h2>
-            <p>बाबूलाल, रतनलाल, रामसिंह, छोटेलाल, लालाराम, बनवारी एवं समस्त आसीवाल परिवार</p>
-            <br>
-            <p><b>संपर्क:</b> 8559968989, 9772971798</p>
+        <div style="text-align: center; padding: 20px; color: #777; font-size: 0.8rem;">
+            अनुरोध-कृपया इसी मंगल पत्रिका को ही व्यक्तिगत निमंत्रण स्वीकार करें।
         </div>
-
-        <footer>
-            डिजिटल आमंत्रण - सप्रेम भेंट
-        </footer>
     </div>
 
     <script>
-        // URL से डेटा पढ़ना
-        const urlParams = new URLSearchParams(window.location.search);
-        const guestName = urlParams.get('guest');
-        const isAdmin = urlParams.get('admin');
-
-        // अगर गेस्ट का नाम है तो दिखाएं
-        if (guestName) {
-            document.getElementById('guestDisplay').innerText = "नमस्ते " + guestName + ",";
+        // Create falling petals
+        const petalsContainer = document.getElementById('petals');
+        const colors = ['#ff4081', '#f48fb1', '#ff1744', '#fce4ec'];
+        
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+            petalsContainer.appendChild(petal);
+            setTimeout(() => petal.remove(), 7000);
         }
+        setInterval(createPetal, 300);
 
-        // अगर एडमिन है तो पैनल दिखाएं
-        if (isAdmin === 'true') {
+        // Logic for Greeting and Admin
+        const params = new URLSearchParams(window.location.search);
+        const guestName = params.get('guest');
+        if (guestName) {
+            document.getElementById('guestWelcome').innerText = "नमस्ते " + guestName + ",";
+        }
+        if (params.get('admin') === 'true') {
             document.getElementById('admin-panel').style.display = 'block';
         }
 
-        function startInvitation() {
-            // म्यूजिक प्ले करें
-            const music = document.getElementById('bgMusic');
-            music.play().catch(e => console.log("Music play blocked by browser"));
-
-            // स्पलैश स्क्रीन हटाएं
+        function startInv() {
+            document.getElementById('bgMusic').play();
             document.getElementById('splash').style.display = 'none';
             document.getElementById('mainCard').style.display = 'block';
+            reveal(); // Initial reveal check
         }
 
-        function shareOnWhatsApp() {
-            const name = document.getElementById('guestNameInput').value;
-            if (!name) {
-                alert("कृपया मेहमान का नाम डालें");
-                return;
+        function sendInvite() {
+            const name = document.getElementById('gName').value;
+            if(!name) return alert("नाम लिखें");
+            const cleanUrl = window.location.href.split('?')[0];
+            const finalLink = `${cleanUrl}?guest=${encodeURIComponent(name)}`;
+            const text = `नमस्ते ${name}, आपको मयंक और आरती की शादी में सादर आमंत्रित किया जाता है। कार्ड यहाँ देखें: ${finalLink}`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`);
+        }
+
+        // Reveal animation on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
             }
-
-            // वर्तमान URL बनाएँ (बिना एडमिन पैरामीटर के)
-            const baseUrl = window.location.href.split('?')[0];
-            const finalUrl = `${baseUrl}?guest=${encodeURIComponent(name)}`;
-            
-            const message = `नमस्ते ${name}, आपको मयंक और आरती की शादी में सादर आमंत्रित किया जाता है। शादी का डिजिटल कार्ड यहाँ देखें: ${finalUrl}`;
-            
-            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank');
         }
+        window.addEventListener("scroll", reveal);
     </script>
 </body>
-</html>
+                                                                </html>
